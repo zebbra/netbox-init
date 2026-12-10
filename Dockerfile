@@ -1,4 +1,4 @@
-FROM alpine:3
+FROM alpine:3.25
 LABEL org.opencontainers.image.source="https://github.com/zebbra/netbox-init"
 LABEL org.opencontainers.image.description="NetBox fixture loader"
 
@@ -17,7 +17,7 @@ RUN apk add --no-cache \
   python3 \
   vim
 
-RUN pip install --break-system-packages pynetbox
+RUN pip install --break-system-packages pynetbox==7.7.0
 
 ENV INIT_DIR=/srv/init
 ENV DEVICE_TYPE_FILES_DIR=${INIT_DIR}/device_types
@@ -33,7 +33,7 @@ COPY init/ansible/ansible.cfg ${HOME}/.ansible.cfg
 RUN chown -R ansible:ansible ${HOME}
 
 USER ansible
-RUN ansible-galaxy collection install --force netbox.netbox
+RUN ansible-galaxy collection install --force netbox.netbox:==3.24.0
 
 WORKDIR ${HOME}
 
