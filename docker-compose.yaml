@@ -28,7 +28,7 @@ services:
       - "127.0.0.1:5432:5432"
 
   valkey:
-    image: docker.io/valkey/valkey:8.0-alpine
+    image: docker.io/valkey/valkey:8.1-alpine
     command:
       - valkey-server
       - --appendonly yes
@@ -40,7 +40,7 @@ services:
       retries: 5
 
   valkey-cache:
-    image: docker.io/valkey/valkey:8.0-alpine
+    image: docker.io/valkey/valkey:8.1-alpine
     command:
       - valkey-server
     healthcheck: *valkey-healthcheck
