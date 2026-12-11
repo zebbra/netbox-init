@@ -1,5 +1,5 @@
 x-netbox: &netbox
-  image: quay.io/zebbra/netbox:v4.1.11-plugins
+  image: quay.io/zebbra/netbox:v4.4.6-plugins
   depends_on:
     - postgres
     - valkey
