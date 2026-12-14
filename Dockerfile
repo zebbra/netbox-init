@@ -37,6 +37,10 @@ USER ansible
 COPY requirements.yml /tmp/requirements.yml
 RUN ansible-galaxy collection install --force -r /tmp/requirements.yml
 
+USER root
+RUN chgrp -R 0 ${HOME} && chmod -R g=u ${HOME}
+USER ansible
+
 WORKDIR ${HOME}
 
 ENV NETBOX_URL=""
